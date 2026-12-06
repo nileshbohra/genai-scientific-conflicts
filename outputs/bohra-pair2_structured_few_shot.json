@@ -1,0 +1,10 @@
+{
+  "pair_id": "bohra-pair2",
+  "strategy": "structured_few_shot",
+  "model": "gemini-3.5-flash-lite",
+  "output": {
+    "conflicting_claim": "The optimal allocation of a fixed compute budget requires scaling model size at a faster rate than training tokens.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A concludes that compute-optimal training involves scaling model size much faster than dataset size, resulting in models being trained on relatively modest amounts of data before stopping well before convergence. In contrast, Paper B finds that model size and the number of training tokens should be scaled equally, meaning for every doubling of model size, the number of training tokens must also be doubled. Thus, the two papers report opposing findings regarding the ideal ratio of parameters to training tokens under a fixed compute budget."
+  }
+}

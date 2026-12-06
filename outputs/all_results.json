@@ -1,0 +1,62 @@
+[
+  {
+    "pair_id": "bohra-pair1",
+    "strategy": "zero_shot",
+    "model": "gemini-3.5-flash-lite",
+    "output": {
+      "conflicting_claim": "Neural network-based similarity functions (MLPs) outperform traditional dot product matrix factorization for collaborative filtering.",
+      "conflict_type": "replication_failure",
+      "explanation": "Paper A claims that replacing the standard inner product with a multi-layer perceptron (NCF framework) significantly improves recommendation performance by learning non-linear user-item interactions. In contrast, Paper B revisits these experiments and demonstrates that with proper hyperparameter tuning, simple dot product models substantially outperform the proposed MLP-based similarities. Furthermore, Paper B highlights that MLPs struggle to effectively learn a dot product and are too costly for production environments."
+    }
+  },
+  {
+    "pair_id": "bohra-pair1",
+    "strategy": "structured_few_shot",
+    "model": "gemini-3.5-flash-lite",
+    "output": {
+      "conflicting_claim": "Replacing the inner product with a multi-layer perceptron (neural collaborative filtering) significantly improves recommendation performance over traditional matrix factorization.",
+      "conflict_type": "contradictory_results",
+      "explanation": "Paper A claims that replacing the inner product with a multi-layer perceptron neural architecture in collaborative filtering yields significant improvements in recommendation performance. Conversely, Paper B reports that with proper hyperparameter selection, the traditional dot product substantially outperforms these learned similarities. Therefore, the two studies present contradictory results regarding the effectiveness of neural-based similarity functions compared to matrix factorization."
+    }
+  },
+  {
+    "pair_id": "bohra-pair2",
+    "strategy": "zero_shot",
+    "model": "gemini-3.5-flash-lite",
+    "output": {
+      "conflicting_claim": "The optimal allocation of a fixed compute budget between model size and training data size for large language models.",
+      "conflict_type": "contradictory_results",
+      "explanation": "Paper A argues that compute-optimal training requires prioritizing massive model sizes while scaling training data much more modestly. In contrast, Paper B demonstrates that model size and training tokens should be scaled equally in tandem. Consequently, Paper B shows that previous models like GPT-3 were significantly undertrained relative to their size."
+    }
+  },
+  {
+    "pair_id": "bohra-pair2",
+    "strategy": "structured_few_shot",
+    "model": "gemini-3.5-flash-lite",
+    "output": {
+      "conflicting_claim": "The optimal allocation of a fixed compute budget requires scaling model size at a faster rate than training tokens.",
+      "conflict_type": "contradictory_results",
+      "explanation": "Paper A concludes that compute-optimal training involves scaling model size much faster than dataset size, resulting in models being trained on relatively modest amounts of data before stopping well before convergence. In contrast, Paper B finds that model size and the number of training tokens should be scaled equally, meaning for every doubling of model size, the number of training tokens must also be doubled. Thus, the two papers report opposing findings regarding the ideal ratio of parameters to training tokens under a fixed compute budget."
+    }
+  },
+  {
+    "pair_id": "bohra-pair3",
+    "strategy": "zero_shot",
+    "model": "gemini-3.5-flash-lite",
+    "output": {
+      "conflicting_claim": "Transformers inherently perform poorly on graph-structured data unless modified with novel architectures designed specifically for arbitrary graphs.",
+      "conflict_type": "contradictory_results",
+      "explanation": "Paper A claims that standard transformers fail on graphs because they do not leverage graph connectivity, necessitating a novel generalization with modified attention, normalization, and edge features. In contrast, Paper B asserts that the standard Transformer architecture can achieve excellent results on graph representation learning without fundamental architectural overhauls, provided that proper structural encoding methods are used."
+    }
+  },
+  {
+    "pair_id": "bohra-pair3",
+    "strategy": "structured_few_shot",
+    "model": "gemini-3.5-flash-lite",
+    "output": {
+      "conflicting_claim": "Standard Transformer architectures cannot achieve competitive performance on graph-level prediction tasks without major structural modifications.",
+      "conflict_type": "definition_scope_mismatch",
+      "explanation": "Paper A claims that standard Transformers perform poorly on graphs unless significantly redesigned with new attention mechanisms, Laplacian eigenvectors, and batch normalization. Conversely, Paper B demonstrates that the standard Transformer architecture can achieve excellent results on graph representation learning simply by effectively encoding structural information. The apparent disagreement arises from differing definitions and scopes regarding what constitutes a necessary modification to make Transformers viable for graph-structured data."
+    }
+  }
+]

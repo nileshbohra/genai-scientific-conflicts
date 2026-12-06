@@ -1,0 +1,21 @@
+{
+  "pair_id": "bohra-pair1",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+    "year": 2017,
+    "doi_or_url": "https://arxiv.org/abs/1708.05031"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/2005.09683"
+  },
+  "conflicting_claim": "Replacing the dot product with a learned multi-layer perceptron interaction function (MLP / NeuMF) outperforms standard matrix factorization on implicit-feedback top-K recommendation benchmarks.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Section 4.2 (Figures 4–5) & Section 4.2.1 (Table 2): On leave-one-out evaluation (MovieLens-1M and Pinterest), NeuMF outperforms matrix factorization baselines eALS and BPR by an average relative improvement of 4.5% and 4.9% (statistically significant at p < 0.01 across K = 1 to 10). With pre-training (Table 2), NeuMF reaches HR@10 = 0.730 and NDCG@10 = 0.447 on MovieLens-1M (64 factors) and HR@10 = 0.880 and NDCG@10 = 0.558 on Pinterest (16 factors).",
+  "evidence_b": "Section 3.3 (Figure 2, Subsections 3.3.1–3.3.2) & Section 3.4 (Table 1): Using Paper A's exact dataset splits and evaluation protocol with validation-tuned hyperparameters (Appendix A.2), simple dot-product Matrix Factorization outperforms MLP and NeuMF across all tested embedding dimensions d in {16, 32, 64, 96, 128, 192} (except pretrained NeuMF on MovieLens HR@10 at d = 192). Against non-cherry-picked NeuMF results at d = 192 (Table 1), dot-product MF outperforms NeuMF on every metric: MovieLens HR@10 = 0.7294 vs. 0.7093 (NDCG@10 = 0.4523 vs. 0.4349) and Pinterest HR@10 = 0.8895 vs. 0.8777 (NDCG@10 = 0.5794 vs. 0.5576).",
+  "explanation": "Paper A claims that learning non-linear user-item interactions with an MLP (and fusing it with GMF in NeuMF) significantly outperforms traditional dot-product matrix factorization on implicit collaborative filtering benchmarks. Paper B repeats the exact same MovieLens-1M and Pinterest experiments with properly tuned dot-product matrix factorization and fair embedding-dimension alignment, finding that the simple dot product consistently outperforms both MLP and NeuMF. Paper B shows that Paper A's reported advantage stemmed from under-tuned and improperly regularized baselines, test-set cherry-picking, and that MLPs actually struggle to approximate a simple dot product."
+}

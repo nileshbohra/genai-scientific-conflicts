@@ -1,0 +1,21 @@
+{
+  "pair_id": "bohra-pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "A Generalization of Transformer Networks to Graphs",
+    "authors": "Vijay Prakash Dwivedi, Xavier Bresson",
+    "year": 2021,
+    "doi_or_url": "https://arxiv.org/abs/2012.09699"
+  },
+  "paper_b": {
+    "title": "Do Transformers Really Perform Bad for Graph Representation?",
+    "authors": "Chengxuan Ying, Tianle Cai, Shengjie Luo, Shuxin Zheng, Guolin Ke, Di He, Yanming Shen, Tie-Yan Liu",
+    "year": 2021,
+    "doi_or_url": "https://arxiv.org/abs/2106.05234"
+  },
+  "conflicting_claim": "Transformers cannot outperform top message-passing Graph Neural Networks on graph representation benchmarks and require restricting self-attention to local graph neighborhoods with Laplacian positional encodings.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 2.1–2.3 & Section 4 (Tables 1–2): Restricting self-attention to local node neighborhoods with Laplacian eigenvector positional encodings (LapPE) and BatchNorm, Graph Transformer (GT, ~500K parameters) outperforms full-graph attention (Table 1) and basic GNNs (GCN, GAT), but underperforms the best message-passing GNN (GatedGCN) across all three benchmarks in Table 2: ZINC Test MAE = 0.226 +/- 0.014 vs. GatedGCN 0.214 +/- 0.013, CLUSTER Test Acc = 73.169 +/- 0.622% vs. 76.082 +/- 0.196%, and PATTERN Test Acc = 84.808 +/- 0.068% vs. 86.508 +/- 0.085%.",
+  "evidence_b": "Section 3.1 (Equations 5–7), Section 4.1 (Table 1), Section 4.2 (Tables 2–4), and Section 4.3 (Table 5): Retaining full global self-attention and adding degree Centrality Encoding, shortest-path Spatial Encoding, and shortest-path Edge Encoding as attention biases, Graphormer_SLIM (489,321 parameters) achieves 0.122 +/- 0.006 test MAE on ZINC (Table 4), outperforming both Paper A's GT (0.226 +/- 0.014) and all GNNs (e.g., GatedGCN-PE 0.214, PNA 0.142, SAN 0.139). On PCQM4M-LSC (Table 1), Paper A's GT (0.1400 valid MAE) and scaled GT-Wide (0.1408 at 83.2M params) fail to beat GIN-VN (0.1395), whereas Graphormer reaches 0.1234 valid MAE (47.1M params). Ablations (Table 5) confirm each structural encoding drives the gain (0.2276 plain Transformer to 0.1304 with all three encodings).",
+  "explanation": "Paper A adapts Transformers to graphs by masking self-attention to local neighborhoods and adding Laplacian eigenvector positional encodings, finding that full-graph attention fails and that their Graph Transformer still trails strong message-passing GNNs like GatedGCN on ZINC, CLUSTER, and PATTERN. Paper B demonstrates that Transformers do not perform badly on graphs when global self-attention is preserved and enriched with graph-specific structural inductive biases—degree centrality, shortest-path spatial attention biases, and path-based edge attention biases—enabling Graphormer to outperform both Paper A's GT and state-of-the-art GNNs by large margins."
+}

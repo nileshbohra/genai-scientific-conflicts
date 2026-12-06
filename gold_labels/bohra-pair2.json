@@ -1,0 +1,21 @@
+{
+  "pair_id": "bohra-pair2",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Scaling Laws for Neural Language Models",
+    "authors": "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/2001.08361"
+  },
+  "paper_b": {
+    "title": "Training Compute-Optimal Large Language Models",
+    "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals, Laurent Sifre",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2203.15556"
+  },
+  "conflicting_claim": "For compute-optimal training of autoregressive Transformer language models under a fixed compute budget, model parameter count should be scaled much faster than the number of training tokens (N_opt proportional to C^0.73 and D_opt proportional to C^0.27).",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Section 1.1, Section 6.1 (Figure 14, Equations 6.1–6.2), and Appendix A (Table 6): Training Transformers up to 1.5B non-embedding parameters on WebText2 with a fixed 2.5e5-step cosine learning-rate decay schedule (Section 2.2), optimal compute allocation scales model size as N_opt proportional to C_min^0.73 (~5x per 10x compute increase) and training tokens as D_opt proportional to C_min^0.27 (~2x per 10x compute increase), concluding that larger models trained on modest data and stopped far short of convergence are most compute-efficient.",
+  "evidence_b": "Section 3 (Figures 2–4, Table 2), Section 4.2 (Tables 6–9), and Appendix D.4 (Figure A4): Training over 400 models (70M to 16B parameters on 5B to 500B tokens) with cosine schedules matched to each token horizon (Appendix B, Figure A1), all three estimation approaches find near-equal scaling of parameters and tokens (Approach 1: a = 0.50, b = 0.50; Approach 2 IsoFLOP: a = 0.49, b = 0.51; Approach 3 parametric fit: a = 0.46, b = 0.54). At 1e21 FLOPs (Figure A4), Paper B's predicted 2.80B model outperforms Paper A's predicted 4.74B model; at Gopher's compute budget, Chinchilla (70B parameters, 1.4T tokens) outperforms Gopher (280B parameters, 300B tokens) across benchmarks, including 67.6% vs. 60.0% 5-shot MMLU accuracy (Table 6) and 65.1% vs. 54.4% on BIG-bench (Section 4.2.4).",
+  "explanation": "Paper A concludes that compute-optimal LLM training requires scaling model parameters far faster than training tokens (N proportional to C^0.73 vs. D proportional to C^0.27), implying very large models trained on modest data are optimal. Paper B directly contradicts this finding across three independent scaling analyses and large-scale validation (Chinchilla vs. Gopher), showing that model size and training tokens should instead scale in roughly equal proportions (N proportional to C^0.50, D proportional to C^0.50). Paper B attributes the discrepancy to Paper A using a fixed ~130B-token cosine learning-rate schedule across all runs—which inflated intermediate losses for shorter token budgets—and relying predominantly on smaller models."
+}
